@@ -48,5 +48,13 @@ UIImage *selectedImage = [info objectForKey:UIImagePickerControllerOriginalImage
 ```
  
 ## Display the camera
+
 * Check if we can access the device's camera. If we can then display the camera, otherwise display the photo library.
- 
+
+```objective-c
+if ([UIImagePickerController isSourceTypeAvailable:(UIImagePickerControllerSourceTypeCamera)]) {
+    imagePicker.sourceType = UIImagePickerControllerSourceTypeCamera;
+} else {
+    imagePicker.sourceType = UIImagePickerControllerSourceTypePhotoLibrary;
+}
+``` 
